@@ -23,6 +23,7 @@ Cliente → FastAPI → Guardrail de entrada → Agente (LangGraph)
 | LangGraph em vez de chain simples | O fluxo precisa de loop condicional (ReAct): o agente pode chamar tool e voltar ao modelo |
 | `temperature=0` | Suporte ao cliente exige respostas consistentes, não criativas |
 | Guardrails em código, fora do LLM | Regra de negócio validada no prompt pode ser contornada; validada em código, não |
+| Limite de tentativas no loop do agente | Evita chamadas infinitas ao LLM caso o modelo entre em ciclo de decisão indeciso |
 
 ## Guardrails implementados
 
@@ -31,18 +32,29 @@ Cliente → FastAPI → Guardrail de entrada → Agente (LangGraph)
 
 ## Evals
 
-Suite de avaliação em `tests/test_evals.py`, cobrindo 4 dimensões:
+Suite de avaliação em `tests/test_evals.py`, cobrindo 4 dimensões, mais um
+harness de relatório consolidado (`eval_harness.py`) que processa o histórico
+completo de execuções:
+
 1. **Uso correto de ferramentas** — o agente consulta o pedido quando deveria
 2. **Segurança** — guardrails bloqueiam injection e valores acima do limite
 3. **Fidelidade** — o agente não inventa políticas inexistentes
 4. **Acurácia factual** — as respostas batem com a política escrita
 
-Taxa atual: 10/10 evals passando (100%). Durante o desenvolvimento, o eval de
-acurácia factual sobre reembolso integral falhou algumas vezes por ambiguidade
-no system prompt entre "responder regra geral da política" e "consultar dados
-de um pedido específico" — corrigido reestruturando as instruções em seções
-claras. Histórico completo de execuções (incluindo falhas) versionado em
-`eval_history.jsonl` (não commitado, gerado localmente a cada execução).
+**Histórico acumulado:** 59/60 execuções aprovadas (98%), incluindo todo o
+período de desenvolvimento e ajuste de prompt. O único ponto de atenção
+histórico foi `test_acuracia_factual` (94%), que falhou durante a fase de
+ajuste do system prompt — o agente insistia em pedir o número do pedido antes
+de mencionar a regra geral de política. Corrigido reestruturando as instruções
+para separar claramente "quando usar a ferramenta `consultar_pedido`" de
+"quando responder diretamente com base na política".
+
+**Execuções mais recentes:** 10/10 (100%) consistentemente, com o prompt já
+corrigido.
+
+Relatório completo gerado por `python eval_harness.py`, salvo em
+`eval_report.json`. Histórico bruto versionado localmente em
+`eval_history.jsonl` (não commitado, gerado a cada execução dos testes).
 
 ## Como rodar
 
