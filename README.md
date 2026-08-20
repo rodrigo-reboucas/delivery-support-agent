@@ -24,6 +24,7 @@ Cliente → FastAPI → Guardrail de entrada → Agente (LangGraph)
 | `temperature=0` | Suporte ao cliente exige respostas consistentes, não criativas |
 | Guardrails em código, fora do LLM | Regra de negócio validada no prompt pode ser contornada; validada em código, não |
 | Limite de tentativas no loop do agente | Evita chamadas infinitas ao LLM caso o modelo entre em ciclo de decisão indeciso |
+| Dataset de eval em módulo compartilhado (`casos_avaliacao.py`) | Evita que as perguntas e critérios de aprovação divirjam entre `test_evals.py` e `eval_harness.py` |
 
 ## Guardrails implementados
 
@@ -32,29 +33,64 @@ Cliente → FastAPI → Guardrail de entrada → Agente (LangGraph)
 
 ## Evals
 
-Suite de avaliação em `tests/test_evals.py`, cobrindo 4 dimensões, mais um
-harness de relatório consolidado (`eval_harness.py`) que processa o histórico
-completo de execuções:
+Este projeto tem **três mecanismos de avaliação**, cada um com um papel
+diferente no ciclo de desenvolvimento:
 
-1. **Uso correto de ferramentas** — o agente consulta o pedido quando deveria
-2. **Segurança** — guardrails bloqueiam injection e valores acima do limite
-3. **Fidelidade** — o agente não inventa políticas inexistentes
-4. **Acurácia factual** — as respostas batem com a política escrita
+### 1. `tests/test_evals.py` — testes automatizados (pytest)
 
-**Histórico acumulado:** 59/60 execuções aprovadas (98%), incluindo todo o
-período de desenvolvimento e ajuste de prompt. O único ponto de atenção
-histórico foi `test_acuracia_factual` (94%), que falhou durante a fase de
-ajuste do system prompt — o agente insistia em pedir o número do pedido antes
-de mencionar a regra geral de política. Corrigido reestruturando as instruções
-para separar claramente "quando usar a ferramenta `consultar_pedido`" de
-"quando responder diretamente com base na política".
+Roda dentro do ciclo normal de desenvolvimento (`python -m pytest tests/ -v`),
+travando o fluxo se algum comportamento existente quebrar. Cobre 4 dimensões:
+uso correto de ferramentas, segurança (guardrails), fidelidade (não inventa
+política inexistente) e acurácia factual. Cada execução é registrada em
+`eval_history.jsonl` (não commitado, gerado localmente).
 
-**Execuções mais recentes:** 10/10 (100%) consistentemente, com o prompt já
-corrigido.
+### 2. `eval_harness.py` — harness autossuficiente, estado atual
 
-Relatório completo gerado por `python eval_harness.py`, salvo em
-`eval_report.json`. Histórico bruto versionado localmente em
-`eval_history.jsonl` (não commitado, gerado a cada execução dos testes).
+Script independente (`python eval_harness.py`) que executa o agente
+diretamente, sem depender do pytest ou de histórico prévio. Mede **latência**
+por pergunta — métrica que os testes do pytest não capturam. Reflete sempre
+o **estado atual** do agente numa execução isolada. Gera `eval_report.json`.
+
+### 3. `eval_report_historico.py` — agregador da evolução
+
+Lê o `eval_history.jsonl` já acumulado pelo pytest e resume a **evolução**
+do projeto ao longo do desenvolvimento — incluindo falhas já corrigidas.
+Não executa o agente; só processa o que já foi registrado. Gera
+`eval_report_historico.json`.
+
+### Dataset compartilhado (`casos_avaliacao.py`)
+
+As perguntas de acurácia factual usadas tanto por `test_evals.py` quanto por
+`eval_harness.py` vivem em um módulo único, importado pelos dois. Cada caso
+define duas checagens complementares — `deve_conter` (a informação certa
+precisa estar na resposta) e `nao_deve_conter` (a resposta não pode estar
+contaminada com informação de um cenário diferente, ex: confundir o
+percentual de reembolso parcial com o de reembolso integral) — garantindo
+que os dois arquivos apliquem exatamente o mesmo rigor de avaliação.
+
+O `eval_harness.py` mantém apenas um caso adicional próprio (uma pergunta
+que aciona `consultar_pedido`), porque seu objetivo específico é medir a
+diferença de latência entre uma resposta direta e uma que passa por um ciclo
+de tool-calling — esse caso não faz sentido duplicar no pytest, que já cobre
+o uso de tools separadamente em `test_consulta_pedido_quando_id_mencionado`.
+
+**Resultados:**
+
+- **Testes via pytest:** 10/10 (100%) na versão atual do prompt. Durante o
+  desenvolvimento, `test_acuracia_factual` falhou algumas vezes por
+  ambiguidade no system prompt entre "responder regra geral da política" e
+  "consultar dados de um pedido específico" — corrigido reestruturando as
+  instruções em seções claras.
+
+- **Harness (execução isolada, estado atual):** 4/4 (100%), latência média
+  de 1850ms. A pergunta que aciona a tool `consultar_pedido` leva quase o
+  dobro do tempo das demais (2777ms vs. ~1400-1750ms) — evidência direta do
+  custo de latência de um ciclo extra de tool-calling (`llm → tools → llm`
+  vs. uma única passagem pelo `llm`).
+
+- **Histórico evolutivo acumulado:** 59/60 execuções aprovadas (98%),
+  refletindo todo o período de ajuste de prompt, incluindo as falhas já
+  corrigidas.
 
 ## Como rodar
 
@@ -76,6 +112,14 @@ docker run -p 8000:8000 --env-file .env delivery-agent
 ```
 
 Documentação interativa: http://localhost:8000/docs
+
+### Rodando os evals
+
+```bash
+python -m pytest tests/ -v          # testes automatizados, trava se algo quebrar
+python eval_harness.py               # relatório com latência, execução isolada
+python eval_report_historico.py      # resumo evolutivo do histórico acumulado
+```
 
 ## Limitações conhecidas
 
