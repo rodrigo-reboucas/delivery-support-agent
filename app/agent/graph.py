@@ -20,6 +20,8 @@ from app.rag.retriever import buscar
 
 load_dotenv()
 
+LIMITE_TENTATIVAS = 4
+
 class EstadoAgente(TypedDict):
     """O 'estado' é a memória de trabalho do agente durante uma execução."""
     messages: Annotated[list, add_messages]
@@ -28,7 +30,7 @@ class EstadoAgente(TypedDict):
 
 # O modelo, já com as tools registradas
 llm = ChatAnthropic(
-    model="claude-haiku-4-5-20251001", #claude-sonnet-4-6"
+    model="claude-haiku-4-5", #claude-sonnet-4-6"
     temperature=0,  # temperatura 0 = respostas consistentes, importante para suporte
     api_key=os.getenv("ANTHROPIC_API_KEY"),
 ).bind_tools(TOOLS)
@@ -43,9 +45,22 @@ def no_rag(estado: EstadoAgente) -> dict:
 
 def no_llm(estado: EstadoAgente) -> dict:
     """NÓ 2: o modelo decide — responder direto ou chamar uma ferramenta."""
+    tentativas_atuais = estado.get("tentativas", 0) + 1
+
+    if tentativas_atuais > LIMITE_TENTATIVAS:
+        # Não chama o LLM de novo — força uma resposta de fallback
+        from langchain_core.messages import AIMessage
+        return {
+            "messages": [AIMessage(content=(
+                "Não consegui resolver sua solicitação automaticamente. "
+                "Vou encaminhar seu caso para um atendente humano."
+            ))],
+            "tentativas": tentativas_atuais,
+        }
+
     prompt = SystemMessage(content=SYSTEM_PROMPT.format(contexto=estado["contexto"]))
     resposta = llm.invoke([prompt] + estado["messages"])
-    return {"messages": [resposta]}
+    return {"messages": [resposta], "tentativas": tentativas_atuais}
 
 
 def no_tools(estado: EstadoAgente) -> dict:
