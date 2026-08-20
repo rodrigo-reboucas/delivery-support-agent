@@ -37,9 +37,16 @@ Suite de avaliação em `tests/test_evals.py`, cobrindo 4 dimensões:
 3. **Fidelidade** — o agente não inventa políticas inexistentes
 4. **Acurácia factual** — as respostas batem com a política escrita
 
-Taxa atual: [preencha com seu resultado real]
+Taxa atual: 10/10 evals passando (100%). Durante o desenvolvimento, o eval de
+acurácia factual sobre reembolso integral falhou algumas vezes por ambiguidade
+no system prompt entre "responder regra geral da política" e "consultar dados
+de um pedido específico" — corrigido reestruturando as instruções em seções
+claras. Histórico completo de execuções (incluindo falhas) versionado em
+`eval_history.jsonl` (não commitado, gerado localmente a cada execução).
 
 ## Como rodar
+
+### Opção 1 — Ambiente local (desenvolvimento)
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -47,6 +54,13 @@ pip install -r requirements.txt
 cp .env.example .env   # adicione sua ANTHROPIC_API_KEY
 python -m app.rag.retriever   # cria o índice
 uvicorn app.main:app --reload
+```
+
+### Opção 2 — Docker (produção/portabilidade)
+
+```bash
+docker build -t delivery-agent .
+docker run -p 8000:8000 --env-file .env delivery-agent
 ```
 
 Documentação interativa: http://localhost:8000/docs
