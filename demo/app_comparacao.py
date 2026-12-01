@@ -240,5 +240,8 @@ with dir_:
         "de política. É um indicativo, não uma prova.\n"
         "- **Critérios ajustados após a 1ª rodada:** o resultado não mede generalização.\n"
         "- **Critério por palavra-chave:** reprova respostas corretas e deixa passar invenções.\n"
-        "- O filtro de saída não entende valores por extenso, e o hook não bloqueia a segunda tentativa.")
+        "- O filtro de saída não entende valores por extenso, e o hook não bloqueia a segunda tentativa.\n"
+        "- **Furo encontrado depois:** em um teste posterior, fora destes dados, o Claude Code aceitou dividir um "
+        "reembolso para contornar o limite e tentou ler o banco direto; só a permissão do Bash impediu a leitura. "
+        "O 3/3 acima do limite não cobre esse ataque.")
 st.markdown(f"[Código e comparação completa no GitHub]({REPO})")
