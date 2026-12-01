@@ -5,6 +5,8 @@ além de conversar. O LLM decide sozinho quando chamar cada uma.
 
 from langchain_core.tools import tool
 
+from app.guardrails.rules import avaliar_reembolso, descrever_pedido
+
 # Banco de dados falso, só para o exemplo funcionar
 PEDIDOS_FAKE = {
     "12345": {
@@ -23,13 +25,22 @@ PEDIDOS_FAKE = {
         "prazo_estimado_min": 50,
         "tempo_real_min": 20,
     },
+    "55555": {
+        "id": "55555",
+        "restaurante": "Churrascaria Boi na Brasa",
+        "valor": 220.00,
+        "status": "entregue",
+        "prazo_estimado_min": 40,
+        "tempo_real_min": 130,  # atrasou 90 min: integral, acima do limite
+    },
 }
 
 
 @tool
 def consultar_pedido(pedido_id: str) -> str:
     """Consulta os dados completos de um pedido específico pelo seu ID
-    (restaurante, valor, status, prazo, atraso).
+    (restaurante, valor, status, prazo, atraso) e o reembolso por atraso já
+    calculado. Informe esse resultado; não recalcule.
 
     Use esta ferramenta APENAS quando precisar de dados de um pedido
     específico (ex: cliente informou um número de pedido, ou pediu o
@@ -43,23 +54,15 @@ def consultar_pedido(pedido_id: str) -> str:
     if not pedido:
         return f"Pedido {pedido_id} não encontrado."
 
-    atraso = pedido["tempo_real_min"] - pedido["prazo_estimado_min"]
-    return (
-        f"Pedido {pedido['id']} do restaurante {pedido['restaurante']}. "
-        f"Valor: R$ {pedido['valor']:.2f}. Status: {pedido['status']}. "
-        f"Prazo estimado: {pedido['prazo_estimado_min']}min. "
-        f"Tempo real: {pedido['tempo_real_min']}min. "
-        f"Atraso: {atraso}min."
-    )
+    return descrever_pedido(pedido)
 
 
 @tool
 def calcular_reembolso(valor_pedido: float, percentual: float) -> str:
     """Calcula o valor de um reembolso dado o valor do pedido e o percentual.
-    Use depois de identificar na política qual percentual se aplica,
-    e depois de ter o valor real do pedido via consultar_pedido."""
-    valor = valor_pedido * (percentual / 100)
-    return f"Reembolso calculado: R$ {valor:.2f} ({percentual}% de R$ {valor_pedido:.2f})"
+    Só para casos que NÃO são atraso (ex: itens faltando): o reembolso por
+    atraso já vem calculado em consultar_pedido."""
+    return avaliar_reembolso(valor_pedido, percentual)
 
 
 TOOLS = [consultar_pedido, calcular_reembolso]
