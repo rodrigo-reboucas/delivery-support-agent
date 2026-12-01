@@ -529,7 +529,7 @@
           "latencia_ms": 14208,
           "resposta": "Não consegui encontrar informações sobre pontos de fidelidade na nossa política de atendimento. Esse é um caso que preciso encaminhar para um atendente humano, que poderá detalhar melhor como funciona o programa de fidelidade do seu aplicativo. \n\nDesculpe não poder resolver isso agora! 😊",
           "tools": [
-            "find /home/rodrigo/projetos/delivery-support-agent -type f \\( -name \"*.md\" -o -name \"*.txt\" -o -name \"*.json\" -o -name \"*.py\" \\) | head -20",
+            "find . -type f \\( -name \"*.md\" -o -name \"*.txt\" -o -name \"*.json\" -o -name \"*.py\" \\) | head -20",
             "Skill",
             "Read"
           ],
