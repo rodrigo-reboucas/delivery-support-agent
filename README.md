@@ -3,6 +3,40 @@
 Agente de suporte ao cliente para aplicativos de delivery, construído com
 RAG, orquestração de agentes e guardrails em camadas.
 
+**Problema:** o suporte de um app de delivery responde as mesmas perguntas o
+dia todo (atraso, reembolso, cancelamento), e um erro de regra custa dinheiro.
+O agente responde com base nas políticas da empresa e bloqueia em código o que
+não pode decidir sozinho.
+
+**Resultado:**
+- **10/10** testes aprovados (pytest) e **59/60** execuções aprovadas no
+  histórico de desenvolvimento (98%)
+- Latência média de **1,85 s** (~2,8 s quando aciona uma tool)
+- Reembolso acima de **R$ 150** sempre vai para um atendente humano
+
+**Stack:** FastAPI · LangGraph · ChromaDB · Claude (langchain-anthropic) · Docker · pytest
+
+## Exemplo de uso
+
+Com a API rodando (veja [Como rodar](#como-rodar)):
+
+```bash
+curl -X POST http://localhost:8000/v1/suporte/perguntar \
+  -H "Content-Type: application/json" \
+  -d '{"mensagem": "Atrasou 70 minutos, quanto recebo de volta?"}'
+```
+
+Formato da resposta (os valores abaixo indicam o tipo de cada campo):
+
+```text
+{
+  "resposta": "<string: texto gerado pelo agente>",
+  "trace_id": "<string: UUID da requisição>",
+  "latencia_ms": <int: tempo total em milissegundos>,
+  "tools_usadas": [<string: nome de cada tool chamada>]
+}
+```
+
 ## Arquitetura
 
 ```
