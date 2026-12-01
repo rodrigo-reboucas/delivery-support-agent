@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 chroma_db/
 eval_history.jsonl
+eval_report.json
+eval_report_historico.json
