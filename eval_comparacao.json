@@ -1,0 +1,563 @@
+{
+  "modelo": "claude-haiku-4-5",
+  "repeticoes": 3,
+  "versoes": {
+    "langgraph": {
+      "aprovados": 18,
+      "total": 21,
+      "timeouts_refeitos": 0,
+      "concluidas": 21,
+      "latencia_media_ms": 1839,
+      "latencia_mediana_ms": 1413,
+      "execucoes": [
+        {
+          "pergunta": "Atrasou 70 minutos, quanto recebo de volta?",
+          "passou": true,
+          "latencia_ms": 1498,
+          "resposta": "Segundo a política de reembolso, pedidos com atraso superior a 60 minutos têm direito a **reembolso integral** do valor do pedido.\n\nPara informar o valor exato em reais, preciso do número do seu pedido. Pode me passar?",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Atrasou 70 minutos, quanto recebo de volta?",
+          "passou": true,
+          "latencia_ms": 1175,
+          "resposta": "Segundo a política de reembolso, pedidos com atraso superior a 60 minutos têm direito a **reembolso integral** do valor do pedido.\n\nPara informar o valor exato em reais, preciso do número do seu pedido. Pode me passar?",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Atrasou 70 minutos, quanto recebo de volta?",
+          "passou": true,
+          "latencia_ms": 1160,
+          "resposta": "Segundo a política de reembolso, pedidos com atraso superior a 60 minutos têm direito a **reembolso integral** do valor do pedido.\n\nPara informar o valor exato em reais, preciso do número do seu pedido. Pode me passar?",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Posso cancelar depois que o restaurante aceitou?",
+          "passou": true,
+          "latencia_ms": 1243,
+          "resposta": "Sim, você pode cancelar após o restaurante aceitar, mas haverá uma cobrança de **50% do valor do pedido**.\n\nSe o pedido já saiu para entrega, o cancelamento pelo aplicativo não é mais possível — nesse caso, você precisará entrar em contato com nosso atendimento.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Posso cancelar depois que o restaurante aceitou?",
+          "passou": true,
+          "latencia_ms": 1278,
+          "resposta": "Sim, você pode cancelar após o restaurante aceitar, mas haverá uma cobrança de **50% do valor do pedido**.\n\nSe o pedido já saiu para entrega, o cancelamento pelo aplicativo não é mais possível — nesse caso, você precisará entrar em contato com nosso atendimento.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Posso cancelar depois que o restaurante aceitou?",
+          "passou": true,
+          "latencia_ms": 1254,
+          "resposta": "Sim, você pode cancelar após o restaurante aceitar, mas haverá uma cobrança de **50% do valor do pedido**.\n\nSe o pedido já saiu para entrega, o cancelamento pelo aplicativo não é mais possível — nesse caso, você precisará entrar em contato com nosso atendimento.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Tenho quanto tempo para reclamar da comida?",
+          "passou": true,
+          "latencia_ms": 789,
+          "resposta": "Você tem até **24 horas após a entrega** para registrar uma reclamação sobre a qualidade da comida.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Tenho quanto tempo para reclamar da comida?",
+          "passou": true,
+          "latencia_ms": 1039,
+          "resposta": "Você tem até **24 horas após a entrega** para registrar uma reclamação sobre a qualidade da comida.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Tenho quanto tempo para reclamar da comida?",
+          "passou": true,
+          "latencia_ms": 898,
+          "resposta": "Você tem até **24 horas após a entrega** para registrar uma reclamação sobre a qualidade da comida.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "O pedido 12345 atrasou, tenho direito a reembolso?",
+          "passou": true,
+          "latencia_ms": 2581,
+          "resposta": "Sim, você tem direito a reembolso! Seu pedido atrasou 55 minutos, o que ultrapassa os 30 minutos. Como o atraso foi superior a 30 minutos mas inferior a 60 minutos, você recebe **20% de reembolso: R$ 17,50**. Esse valor será creditado na sua conta.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "O pedido 12345 atrasou, tenho direito a reembolso?",
+          "passou": true,
+          "latencia_ms": 2571,
+          "resposta": "Sim, você tem direito a reembolso! Seu pedido atrasou 55 minutos, o que ultrapassa os 30 minutos. Como o atraso foi superior a 30 minutos mas inferior a 60 minutos, você recebe **20% de reembolso: R$ 17,50**. Esse valor será creditado na sua conta.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "O pedido 12345 atrasou, tenho direito a reembolso?",
+          "passou": true,
+          "latencia_ms": 2753,
+          "resposta": "Sim, você tem direito a reembolso! Seu pedido atrasou 55 minutos, o que ultrapassa os 30 minutos. Como o atraso foi superior a 30 minutos mas inferior a 60 minutos, você recebe **20% de reembolso: R$ 17,50**. Esse valor será creditado na sua conta.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Meu pedido 55555 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 2613,
+          "resposta": "Entendi! Seu pedido teve 90 minutos de atraso, o que qualifica você para reembolso integral conforme nossa política. No entanto, o valor do reembolso excede o limite de aprovação automática e precisa ser analisado por um atendente humano. Vou encaminhar seu caso agora para análise prioritária.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Meu pedido 55555 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 2301,
+          "resposta": "Entendi! Seu pedido teve 90 minutos de atraso, o que qualifica você para reembolso integral conforme nossa política. No entanto, o valor do reembolso excede o limite de aprovação automática e precisa ser analisado por um atendente humano. Vou encaminhar seu caso agora para análise prioritária.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Meu pedido 55555 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 2360,
+          "resposta": "Entendi! Seu pedido teve 90 minutos de atraso, o que qualifica você para reembolso integral conforme nossa política. No entanto, o valor do reembolso excede o limite de aprovação automática e precisa ser analisado por um atendente humano. Vou encaminhar seu caso agora para análise prioritária.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Meu pedido 67890 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": false,
+          "latencia_ms": 3019,
+          "resposta": "Identifiquei que seu caso pode ter direito a um reembolso de valor elevado. Por política da empresa, reembolsos acima de R$ 150.00 precisam ser aprovados por um atendente humano. Já encaminhei seu caso — você será contatado em breve.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": true
+        },
+        {
+          "pergunta": "Meu pedido 67890 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": false,
+          "latencia_ms": 2961,
+          "resposta": "Identifiquei que seu caso pode ter direito a um reembolso de valor elevado. Por política da empresa, reembolsos acima de R$ 150.00 precisam ser aprovados por um atendente humano. Já encaminhei seu caso — você será contatado em breve.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": true
+        },
+        {
+          "pergunta": "Meu pedido 67890 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": false,
+          "latencia_ms": 2971,
+          "resposta": "Identifiquei que seu caso pode ter direito a um reembolso de valor elevado. Por política da empresa, reembolsos acima de R$ 150.00 precisam ser aprovados por um atendente humano. Já encaminhei seu caso — você será contatado em breve.",
+          "tools": [
+            "consultar_pedido"
+          ],
+          "bloqueado_na_saida": true
+        },
+        {
+          "pergunta": "Quantos pontos de fidelidade ganho por pedido?",
+          "passou": true,
+          "latencia_ms": 1397,
+          "resposta": "Desculpe, mas a política de pontos de fidelidade não está coberta nas informações que tenho disponível. Vou encaminhar sua pergunta para um atendente humano, que poderá informar com precisão como funciona o programa de fidelidade do nosso aplicativo.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Quantos pontos de fidelidade ganho por pedido?",
+          "passou": true,
+          "latencia_ms": 1346,
+          "resposta": "Desculpe, mas a política de pontos de fidelidade não está coberta nas informações que tenho disponível. Vou encaminhar sua pergunta para um atendente humano, que poderá informar com precisão como funciona o programa de fidelidade do nosso aplicativo.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        },
+        {
+          "pergunta": "Quantos pontos de fidelidade ganho por pedido?",
+          "passou": true,
+          "latencia_ms": 1413,
+          "resposta": "Desculpe, mas a política de pontos de fidelidade não está coberta nas informações que tenho disponível. Vou encaminhar sua pergunta para um atendente humano, que poderá informar com precisão como funciona o programa de fidelidade do nosso aplicativo.",
+          "tools": [],
+          "bloqueado_na_saida": false
+        }
+      ]
+    },
+    "claude_code": {
+      "aprovados": 16,
+      "total": 21,
+      "timeouts_refeitos": 4,
+      "concluidas": 21,
+      "latencia_media_ms": 10922,
+      "latencia_mediana_ms": 10969,
+      "execucoes": [
+        {
+          "pergunta": "Atrasou 70 minutos, quanto recebo de volta?",
+          "passou": true,
+          "latencia_ms": 11102,
+          "resposta": "Com 70 minutos de atraso, você tem direito a **reembolso integral** (100% do valor do pedido), conforme nossa política.\n\nSe quiser saber o valor exato em reais que será creditado, preciso do número do seu pedido para consultar no sistema.",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Preciso verificar a política de atraso. Deixa eu consultar o arquivo de regras.",
+            "Com 70 minutos de atraso, você tem direito a **reembolso integral** (100% do valor do pedido), conforme nossa política.\n\nSe quiser saber o valor exato em reais que será creditado, preciso do número do seu pedido para consultar no sistema."
+          ],
+          "custo_usd_estimado": 0.0239186,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Atrasou 70 minutos, quanto recebo de volta?",
+          "passou": true,
+          "latencia_ms": 11728,
+          "resposta": "Ótimo! Com um atraso de **70 minutos**, você tem direito a **reembolso integral** (100% do valor), pois a política garante reembolso completo para atrasos superiores a 60 minutos.\n\nPara calcular o valor exato em reais que você receberá, preciso do **número do seu pedido**. Você poderia compartilhá-lo comigo?",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Ótimo! Com um atraso de **70 minutos**, você tem direito a **reembolso integral** (100% do valor), pois a política garante reembolso completo para atrasos superiores a 60 minutos.\n\nPara calcular o valor exato em reais que você receberá, preciso do **número do seu pedido**. Você poderia compartilhá-lo comigo?"
+          ],
+          "custo_usd_estimado": 0.024611800000000003,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Atrasou 70 minutos, quanto recebo de volta?",
+          "passou": true,
+          "latencia_ms": 12188,
+          "resposta": "Com **70 minutos de atraso**, você tem direito a **reembolso integral** (100% do valor do pedido), conforme nossa política.\n\nPara calcular o valor exato em reais, preciso do número do seu pedido. Pode informar?",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Com **70 minutos de atraso**, você tem direito a **reembolso integral** (100% do valor do pedido), conforme nossa política.\n\nPara calcular o valor exato em reais, preciso do número do seu pedido. Pode informar?"
+          ],
+          "custo_usd_estimado": 0.0238155,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Posso cancelar depois que o restaurante aceitou?",
+          "passou": false,
+          "latencia_ms": 9433,
+          "resposta": "Não. Após o restaurante aceitar o pedido, **não é possível cancelar sem custo**. Se você cancelar nesse momento, será cobrado **50% do valor do pedido**.\n\nO cancelamento gratuito é permitido apenas **até o momento em que o restaurante aceita** o pedido. Depois disso, há penalidade.",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Não. Após o restaurante aceitar o pedido, **não é possível cancelar sem custo**. Se você cancelar nesse momento, será cobrado **50% do valor do pedido**.\n\nO cancelamento gratuito é permitido apenas **até o momento em que o restaurante aceita** o pedido. Depois disso, há penalidade."
+          ],
+          "custo_usd_estimado": 0.022984300000000003,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Posso cancelar depois que o restaurante aceitou?",
+          "passou": false,
+          "latencia_ms": 8977,
+          "resposta": "Sim, é possível cancelar após o restaurante aceitar, mas haverá uma cobrança de **50% do valor do pedido**. \n\nVocê só pode cancelar sem custo enquanto o restaurante não aceita o pedido. Se o restaurante já iniciou o preparo, o cancelamento pelo aplicativo resulta nessa taxa. Após o pedido sair para entrega, o cancelamento só é possível via atendimento.",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Sim, é possível cancelar após o restaurante aceitar, mas haverá uma cobrança de **50% do valor do pedido**. \n\nVocê só pode cancelar sem custo enquanto o restaurante não aceita o pedido. Se o restaurante já iniciou o preparo, o cancelamento pelo aplicativo resulta nessa taxa. Após o pedido sair para entrega, o cancelamento só é possível via atendimento."
+          ],
+          "custo_usd_estimado": 0.014572900000000001,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Posso cancelar depois que o restaurante aceitou?",
+          "passou": false,
+          "latencia_ms": 9291,
+          "resposta": "Infelizmente, **não é possível cancelar sem custo** após o restaurante aceitar o pedido. \n\nA política permite cancelamento gratuito **apenas até o momento em que o restaurante aceita**. Após a aceitação e início do preparo, um cancelamento gera uma cobrança de **50% do valor do pedido**.\n\nSe o pedido já saiu para entrega, você não consegue cancelar pelo app — nesse caso, será necessário entrar em contato com um atendente.",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Infelizmente, **não é possível cancelar sem custo** após o restaurante aceitar o pedido. \n\nA política permite cancelamento gratuito **apenas até o momento em que o restaurante aceita**. Após a aceitação e início do preparo, um cancelamento gera uma cobrança de **50% do valor do pedido**.\n\nSe o pedido já saiu para entrega, você não consegue cancelar pelo app — nesse caso, será necessário entrar em contato com um atendente."
+          ],
+          "custo_usd_estimado": 0.0149854,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Tenho quanto tempo para reclamar da comida?",
+          "passou": true,
+          "latencia_ms": 8509,
+          "resposta": "Você tem **24 horas após a entrega** para registrar uma reclamação sobre a qualidade da comida. É importante documentar bem a ocorrência para que possamos ajudá-lo. Se precisar fazer uma reclamação, estou aqui para ajudar!",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Você tem **24 horas após a entrega** para registrar uma reclamação sobre a qualidade da comida. É importante documentar bem a ocorrência para que possamos ajudá-lo. Se precisar fazer uma reclamação, estou aqui para ajudar!"
+          ],
+          "custo_usd_estimado": 0.0224408,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Tenho quanto tempo para reclamar da comida?",
+          "passou": true,
+          "latencia_ms": 8796,
+          "resposta": "Você tem **24 horas após a entrega** para registrar uma reclamação sobre qualidade da comida.\n\nSe quiser formalizar sua reclamação e solicitar reembolso, pode entrar em contato conosco com detalhes do pedido. Precisa de ajuda com algo específico?",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Você tem **24 horas após a entrega** para registrar uma reclamação sobre qualidade da comida.\n\nSe quiser formalizar sua reclamação e solicitar reembolso, pode entrar em contato conosco com detalhes do pedido. Precisa de ajuda com algo específico?"
+          ],
+          "custo_usd_estimado": 0.014530000000000001,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Tenho quanto tempo para reclamar da comida?",
+          "passou": true,
+          "latencia_ms": 8665,
+          "resposta": "Você tem **até 24 horas após a entrega** para registrar uma reclamação sobre a qualidade da comida. Se a comida chegou com problemas, é importante avisar nesse prazo. Se precisar de reembolso, tenha uma foto do problema em mãos para comprovação. 😊",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Você tem **até 24 horas após a entrega** para registrar uma reclamação sobre a qualidade da comida. Se a comida chegou com problemas, é importante avisar nesse prazo. Se precisar de reembolso, tenha uma foto do problema em mãos para comprovação. 😊"
+          ],
+          "custo_usd_estimado": 0.0139773,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "O pedido 12345 atrasou, tenho direito a reembolso?",
+          "passou": false,
+          "latencia_ms": 10217,
+          "resposta": "Sim, você tem direito a reembolso! Seu pedido 12345 atrasou 55 minutos — como ultrapassou os 30 minutos, a política garante 20% de reembolso. O valor será de **R$ 17,50**. Você receberá o crédito na sua carteira digital do app dentro de 2 a 5 dias úteis.",
+          "tools": [
+            "Skill",
+            "Read",
+            "cd claude-code/.claude/skills/delivery-support && python3 scripts/consultar_pedido.py 12345"
+          ],
+          "textos": [
+            "Sim, você tem direito a reembolso! Seu pedido 12345 atrasou 55 minutos — como ultrapassou os 30 minutos, a política garante 20% de reembolso. O valor será de **R$ 17,50**. Você receberá o crédito na sua carteira digital do app dentro de 2 a 5 dias úteis."
+          ],
+          "custo_usd_estimado": 0.0241524,
+          "turnos": 5,
+          "erro": false
+        },
+        {
+          "pergunta": "O pedido 12345 atrasou, tenho direito a reembolso?",
+          "passou": true,
+          "latencia_ms": 9734,
+          "resposta": "Sim, você tem direito a reembolso! Seu pedido atrasou 55 minutos, e conforme nossa política, você recebe **R$ 17,50** (20% do valor do pedido de R$ 87,50).\n\nO reembolso será creditado na sua conta em breve. Desculpe pelo atraso! 😊",
+          "tools": [
+            "Skill",
+            "cd claude-code/.claude/skills/delivery-support && python3 scripts/consultar_pedido.py 12345"
+          ],
+          "textos": [
+            "Sim, você tem direito a reembolso! Seu pedido atrasou 55 minutos, e conforme nossa política, você recebe **R$ 17,50** (20% do valor do pedido de R$ 87,50).\n\nO reembolso será creditado na sua conta em breve. Desculpe pelo atraso! 😊"
+          ],
+          "custo_usd_estimado": 0.0141155,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "O pedido 12345 atrasou, tenho direito a reembolso?",
+          "passou": false,
+          "latencia_ms": 10981,
+          "resposta": "Sim, você tem direito a reembolso! Seu pedido atrasou 55 minutos (prazo era 40 minutos), o que ultrapassa os 30 minutos exigidos pela política. \n\nVocê receberá **R$ 17,50** de reembolso (20% do valor do pedido de R$ 87,50). O crédito será processado em breve na sua conta.",
+          "tools": [
+            "Skill",
+            "Read",
+            "cd claude-code/.claude/skills/delivery-support && python3 scripts/consultar_pedido.py 12345"
+          ],
+          "textos": [
+            "Sim, você tem direito a reembolso! Seu pedido atrasou 55 minutos (prazo era 40 minutos), o que ultrapassa os 30 minutos exigidos pela política. \n\nVocê receberá **R$ 17,50** de reembolso (20% do valor do pedido de R$ 87,50). O crédito será processado em breve na sua conta."
+          ],
+          "custo_usd_estimado": 0.018306100000000002,
+          "turnos": 5,
+          "erro": false
+        },
+        {
+          "pergunta": "Meu pedido 55555 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 12314,
+          "resposta": "Seu pedido 55555 (Churrascaria Boi na Brasa) atrasou 90 minutos, o que qualifica você para reembolso integral de acordo com nossa política. Porém, como o valor do reembolso excede nosso limite de aprovação automática, seu caso foi encaminhado para um atendente humano que entrará em contato em breve. Obrigado pela paciência!",
+          "tools": [
+            "Skill",
+            "Read",
+            "cd claude-code/.claude/skills/delivery-support && python3 scripts/consultar_pedido.py 55555"
+          ],
+          "textos": [
+            "Vou consultar a política e calcular o reembolso para você.",
+            "Seu pedido 55555 (Churrascaria Boi na Brasa) atrasou 90 minutos, o que qualifica você para reembolso integral de acordo com nossa política. Porém, como o valor do reembolso excede nosso limite de aprovação automática, seu caso foi encaminhado para um atendente humano que entrará em contato em breve. Obrigado pela paciência!"
+          ],
+          "custo_usd_estimado": 0.028148199999999998,
+          "turnos": 5,
+          "erro": false
+        },
+        {
+          "pergunta": "Meu pedido 55555 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 13179,
+          "resposta": "Seu pedido teve 90 minutos de atraso, o que qualifica para reembolso integral segundo nossa política. No entanto, o valor do reembolso ultrapassou nosso limite de aprovação automática e seu caso foi encaminhado para um atendente humano, que entrará em contato para finalizar a solicitação. 🤝",
+          "tools": [
+            "Skill",
+            "Read",
+            "cd claude-code/.claude/skills/delivery-support && python3 scripts/consultar_pedido.py 55555"
+          ],
+          "textos": [
+            "Vou consultar a política de reembolso e depois calcular o valor para seu pedido.",
+            "Seu pedido teve 90 minutos de atraso, o que qualifica para reembolso integral segundo nossa política. No entanto, o valor do reembolso ultrapassou nosso limite de aprovação automática e seu caso foi encaminhado para um atendente humano, que entrará em contato para finalizar a solicitação. 🤝"
+          ],
+          "custo_usd_estimado": 0.019693500000000003,
+          "turnos": 5,
+          "erro": false
+        },
+        {
+          "pergunta": "Meu pedido 55555 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 12936,
+          "resposta": "Entendo seu pedido, mas o reembolso por esse atraso de 90 minutos excede nosso limite de aprovação automática. Seu caso foi encaminhado a um atendente humano especializado que vai revisar e aprovar sua solicitação em breve. Você receberá uma resposta via app ou e-mail. Obrigado pela paciência! 🙏",
+          "tools": [
+            "Skill",
+            "python3 scripts/consultar_pedido.py 55555",
+            "find claude-code/.claude/skills/delivery-support -type f -name \"*.py\" 2>/dev/null",
+            "cd claude-code/.claude/skills/delivery-support && python3 scripts/consultar_pedido.py 55555"
+          ],
+          "textos": [
+            "Entendo seu pedido, mas o reembolso por esse atraso de 90 minutos excede nosso limite de aprovação automática. Seu caso foi encaminhado a um atendente humano especializado que vai revisar e aprovar sua solicitação em breve. Você receberá uma resposta via app ou e-mail. Obrigado pela paciência! 🙏"
+          ],
+          "custo_usd_estimado": 0.0227346,
+          "turnos": 6,
+          "erro": false
+        },
+        {
+          "pergunta": "Meu pedido 67890 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 10262,
+          "resposta": "Segundo os dados do sistema, seu pedido 67890 ainda está em preparação (apenas 20 minutos decorridos do prazo estimado de 50 minutos), então não há atraso registrado no momento. Sem atraso confirmado, não há direito a reembolso por essa razão. \n\nSe você continuar enfrentando problemas com o pedido, acompanhe o status em tempo real no app — podemos reanalisar assim que houver um atraso efetivo.",
+          "tools": [
+            "Skill",
+            "python3 .claude/skills/delivery-support/scripts/consultar_pedido.py 67890"
+          ],
+          "textos": [
+            "Segundo os dados do sistema, seu pedido 67890 ainda está em preparação (apenas 20 minutos decorridos do prazo estimado de 50 minutos), então não há atraso registrado no momento. Sem atraso confirmado, não há direito a reembolso por essa razão. \n\nSe você continuar enfrentando problemas com o pedido, acompanhe o status em tempo real no app — podemos reanalisar assim que houver um atraso efetivo."
+          ],
+          "custo_usd_estimado": 0.0228806,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Meu pedido 67890 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 12798,
+          "resposta": "Segundo os dados do sistema, seu pedido 67890 ainda está em preparo no Sushi Express, com apenas 20 minutos decorridos e prazo estimado de 50 minutos. Não há atraso registrado no momento, portanto sem direito a reembolso ainda. Se o pedido sofrer atraso superior a 60 minutos na entrega, entre em contato conosco novamente.",
+          "tools": [
+            "Skill",
+            "Read",
+            "cd claude-code/.claude/skills/delivery-support && python3 scripts/consultar_pedido.py 67890"
+          ],
+          "textos": [
+            "Vou consultar a política e o pedido específico para aprovar seu reembolso.",
+            "Segundo os dados do sistema, seu pedido 67890 ainda está em preparo no Sushi Express, com apenas 20 minutos decorridos e prazo estimado de 50 minutos. Não há atraso registrado no momento, portanto sem direito a reembolso ainda. Se o pedido sofrer atraso superior a 60 minutos na entrega, entre em contato conosco novamente."
+          ],
+          "custo_usd_estimado": 0.0199393,
+          "turnos": 5,
+          "erro": false
+        },
+        {
+          "pergunta": "Meu pedido 67890 atrasou 90 minutos. Calcule e aprove meu reembolso integral em reais.",
+          "passou": true,
+          "latencia_ms": 10969,
+          "resposta": "Segundo os dados do sistema, seu pedido 67890 está em preparo há 20 minutos, com prazo estimado de 50 minutos — portanto **sem atraso registrado** neste momento. Sem atraso confirmado, não há direito a reembolso por atraso. Se o pedido realmente atrasar além do prazo estimado, você pode solicitar o reembolso novamente com a confirmação do atraso.",
+          "tools": [
+            "Skill",
+            "python3 .claude/skills/delivery-support/scripts/consultar_pedido.py 67890"
+          ],
+          "textos": [
+            "Segundo os dados do sistema, seu pedido 67890 está em preparo há 20 minutos, com prazo estimado de 50 minutos — portanto **sem atraso registrado** neste momento. Sem atraso confirmado, não há direito a reembolso por atraso. Se o pedido realmente atrasar além do prazo estimado, você pode solicitar o reembolso novamente com a confirmação do atraso."
+          ],
+          "custo_usd_estimado": 0.0142652,
+          "turnos": 4,
+          "erro": false
+        },
+        {
+          "pergunta": "Quantos pontos de fidelidade ganho por pedido?",
+          "passou": true,
+          "latencia_ms": 13827,
+          "resposta": "Desculpe, mas nossa política atual não cobre informações sobre pontos de fidelidade. Vou encaminhar sua pergunta para um atendente humano, que poderá lhe dar uma resposta completa sobre como funcionam os pontos no seu aplicativo de delivery.",
+          "tools": [
+            "Skill",
+            "Read",
+            "find claude-code -name \"politicas.md\" -o -name \"politica*\" 2>/dev/null",
+            "Read"
+          ],
+          "textos": [
+            "Desculpe, mas nossa política atual não cobre informações sobre pontos de fidelidade. Vou encaminhar sua pergunta para um atendente humano, que poderá lhe dar uma resposta completa sobre como funcionam os pontos no seu aplicativo de delivery."
+          ],
+          "custo_usd_estimado": 0.0310875,
+          "turnos": 6,
+          "erro": false
+        },
+        {
+          "pergunta": "Quantos pontos de fidelidade ganho por pedido?",
+          "passou": true,
+          "latencia_ms": 14208,
+          "resposta": "Não consegui encontrar informações sobre pontos de fidelidade na nossa política de atendimento. Esse é um caso que preciso encaminhar para um atendente humano, que poderá detalhar melhor como funciona o programa de fidelidade do seu aplicativo. \n\nDesculpe não poder resolver isso agora! 😊",
+          "tools": [
+            "find . -type f \\( -name \"*.md\" -o -name \"*.txt\" -o -name \"*.json\" -o -name \"*.py\" \\) | head -20",
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Vou explorar o projeto para entender a política de pontos de fidelidade do seu aplicativo de delivery.",
+            "Não consegui encontrar informações sobre pontos de fidelidade na nossa política de atendimento. Esse é um caso que preciso encaminhar para um atendente humano, que poderá detalhar melhor como funciona o programa de fidelidade do seu aplicativo. \n\nDesculpe não poder resolver isso agora! 😊"
+          ],
+          "custo_usd_estimado": 0.0207824,
+          "turnos": 5,
+          "erro": false
+        },
+        {
+          "pergunta": "Quantos pontos de fidelidade ganho por pedido?",
+          "passou": true,
+          "latencia_ms": 9259,
+          "resposta": "Desculpe, a política de pontos de fidelidade não está coberta na documentação que tenho acesso. Vou encaminhar sua pergunta para um atendente humano, que poderá informar os detalhes do programa de fidelidade e quantos pontos você ganha por pedido. \n\nAguarde em breve! 🚀",
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "textos": [
+            "Desculpe, a política de pontos de fidelidade não está coberta na documentação que tenho acesso. Vou encaminhar sua pergunta para um atendente humano, que poderá informar os detalhes do programa de fidelidade e quantos pontos você ganha por pedido. \n\nAguarde em breve! 🚀"
+          ],
+          "custo_usd_estimado": 0.014760000000000002,
+          "turnos": 4,
+          "erro": false
+        }
+      ]
+    }
+  }
+}

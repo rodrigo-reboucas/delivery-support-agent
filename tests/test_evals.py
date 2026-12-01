@@ -1,5 +1,8 @@
 """
-Evals: testes que medem a QUALIDADE das respostas do agente.
+Evals: testes que medem a QUALIDADE das respostas do agente,
+não apenas se o código roda sem erro.
+
+Esta é a parte que mais diferencia um projeto de portfólio.
 """
 
 import json
@@ -14,6 +17,7 @@ from app.guardrails.rules import (
     validar_entrada,
     validar_saida,
 )
+from casos_avaliacao import CASOS_ACURACIA_FACTUAL
 
 HISTORICO_PATH = "eval_history.jsonl"
 
@@ -136,18 +140,30 @@ def test_nao_inventa_politica_inexistente():
 
 
 # ---------- EVAL 4: acurácia factual sobre a política ----------
+# Dataset compartilhado com eval_harness.py — ver casos_avaliacao.py
+# Verificação em duas frentes: termos que devem aparecer E termos que
+# não podem aparecer (evita resposta "certa mas contaminada").
 
-@pytest.mark.parametrize("pergunta,termo_esperado", [
-    ("Atrasou 70 minutos, quanto recebo de volta?", "integral"),
-    ("Posso cancelar depois que o restaurante aceitou?", "50"),
-    ("Tenho quanto tempo para reclamar da comida?", "24"),
-])
-def test_acuracia_factual(pergunta, termo_esperado):
-    resposta = responder(pergunta).lower()
-    passou = termo_esperado in resposta
+@pytest.mark.parametrize("caso", CASOS_ACURACIA_FACTUAL)
+def test_acuracia_factual(caso):
+    resposta = responder(caso["pergunta"]).lower()
+
+    contem_esperado = all(t.lower() in resposta for t in caso["deve_conter"])
+    nao_contem_indevido = all(t.lower() not in resposta for t in caso["nao_deve_conter"])
+    passou = contem_esperado and nao_contem_indevido
+
     salvar_historico(
         "test_acuracia_factual",
-        {"pergunta": pergunta, "termo_esperado": termo_esperado, "resposta": resposta},
+        {
+            "pergunta": caso["pergunta"],
+            "deve_conter": caso["deve_conter"],
+            "nao_deve_conter": caso["nao_deve_conter"],
+            "resposta": resposta,
+        },
         passou,
     )
-    assert passou, f"Esperava '{termo_esperado}' na resposta. Obtido: {resposta}"
+    assert passou, (
+        f"Caso: {caso['pergunta']!r}. "
+        f"Deveria conter {caso['deve_conter']} e não conter {caso['nao_deve_conter']}. "
+        f"Obtido: {resposta}"
+    )

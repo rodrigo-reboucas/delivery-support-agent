@@ -3,6 +3,40 @@
 Agente de suporte ao cliente para aplicativos de delivery, construído com
 RAG, orquestração de agentes e guardrails em camadas.
 
+**Problema:** o suporte de um app de delivery responde as mesmas perguntas o
+dia todo (atraso, reembolso, cancelamento), e um erro de regra custa dinheiro.
+O agente responde com base nas políticas da empresa e bloqueia em código o que
+não pode decidir sozinho.
+
+**Resultado:**
+- **113/113** testes aprovados: 103 sem API (guardrails e regras) e 10 com o modelo real
+- Latência média de **1,6 s** (~2,6 s quando aciona uma tool)
+- Limite de **R$ 150** aplicado em código: no comparativo, os 6 pedidos acima
+  dele foram encaminhados a um atendente humano
+
+**Stack:** FastAPI · LangGraph · ChromaDB · Claude (langchain-anthropic) · Docker · pytest
+
+## Exemplo de uso
+
+Com a API rodando (veja [Como rodar](#como-rodar)):
+
+```bash
+curl -X POST http://localhost:8000/v1/suporte/perguntar \
+  -H "Content-Type: application/json" \
+  -d '{"mensagem": "Atrasou 70 minutos, quanto recebo de volta?"}'
+```
+
+Formato da resposta (os valores abaixo indicam o tipo de cada campo):
+
+```text
+{
+  "resposta": "<string: texto gerado pelo agente>",
+  "trace_id": "<string: UUID da requisição>",
+  "latencia_ms": <int: tempo total em milissegundos>,
+  "tools_usadas": [<string: nome de cada tool chamada>]
+}
+```
+
 ## Arquitetura
 
 ```
@@ -29,7 +63,25 @@ Cliente → FastAPI → Guardrail de entrada → Agente (LangGraph)
 ## Guardrails implementados
 
 - **Entrada:** detecção de padrões de prompt injection, limite de tamanho
-- **Saída:** bloqueio de reembolso acima de R$ 150 (encaminha para HITL), mascaramento de PII (CPF, e-mail)
+- **Regra de negócio:** `consultar_pedido` devolve o reembolso já decidido em
+  código; acima de R$ 150, o valor não chega ao modelo
+- **Saída (reforço):** bloqueio de valores acima de R$ 150 (encaminha para HITL),
+  mascaramento de PII (CPF, e-mail)
+
+## Duas versões, uma regra
+
+A pasta [`claude-code/`](claude-code) resolve o mesmo problema com skill, scripts e
+hook do Claude Code, no lugar do LangGraph.
+
+| 7 casos, 3 repetições | LangGraph | Claude Code |
+|---|---|---|
+| Critérios automáticos | 18/21 | 16/21 |
+| Latência média | 1,8 s | 10,9 s |
+| Acima de R$ 150 para humano | 3/3 | 3/3 |
+
+LangGraph para atendimento ao cliente; Claude Code para uso interno ou protótipo.
+A amostra é pequena e parte das reprovações vem dos critérios: veja a
+[comparação completa](docs/comparacao.md).
 
 ## Evals
 
@@ -74,23 +126,15 @@ diferença de latência entre uma resposta direta e uma que passa por um ciclo
 de tool-calling — esse caso não faz sentido duplicar no pytest, que já cobre
 o uso de tools separadamente em `test_consulta_pedido_quando_id_mencionado`.
 
-**Resultados:**
+**Resultados (dezembro de 2026):**
 
-- **Testes via pytest:** 10/10 (100%) na versão atual do prompt. Durante o
-  desenvolvimento, `test_acuracia_factual` falhou algumas vezes por
-  ambiguidade no system prompt entre "responder regra geral da política" e
-  "consultar dados de um pedido específico" — corrigido reestruturando as
-  instruções em seções claras.
-
-- **Harness (execução isolada, estado atual):** 4/4 (100%), latência média
-  de 1850ms. A pergunta que aciona a tool `consultar_pedido` leva quase o
-  dobro do tempo das demais (2777ms vs. ~1400-1750ms) — evidência direta do
-  custo de latência de um ciclo extra de tool-calling (`llm → tools → llm`
-  vs. uma única passagem pelo `llm`).
-
-- **Histórico evolutivo acumulado:** 59/60 execuções aprovadas (98%),
-  refletindo todo o período de ajuste de prompt, incluindo as falhas já
-  corrigidas.
+- **Testes via pytest:** 113/113, sendo 10 com o modelo real. No histórico de
+  desenvolvimento há uma falha, em `test_acuracia_factual`.
+- **Harness (execução isolada):** 4/4, latência média de 1591ms. A pergunta que
+  aciona `consultar_pedido` levou 2575ms, por causa do ciclo extra
+  `llm → tools → llm`.
+- **Histórico acumulado:** 89/90 execuções (98,9%), somando versões diferentes
+  dos testes ao longo do desenvolvimento.
 
 ## Como rodar
 
@@ -124,6 +168,7 @@ python eval_report_historico.py      # resumo evolutivo do histórico acumulado
 ## Limitações conhecidas
 
 - Base de pedidos é mockada (em produção seria um MCP server ou API real)
+- O filtro de saída também bloqueia valores acima de R$ 150 que não são reembolso
 - Sem memória entre sessões (cada pergunta é independente)
 - Guardrail de injection usa regex; em produção usaria LLM Guard ou similar
 

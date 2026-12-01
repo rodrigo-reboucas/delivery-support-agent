@@ -26,6 +26,7 @@ class EstadoAgente(TypedDict):
     """O 'estado' é a memória de trabalho do agente durante uma execução."""
     messages: Annotated[list, add_messages]
     contexto: str
+    tentativas: int
 
 
 # O modelo, já com as tools registradas
