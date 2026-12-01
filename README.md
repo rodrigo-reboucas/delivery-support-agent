@@ -37,6 +37,16 @@ Formato da resposta (os valores abaixo indicam o tipo de cada campo):
 }
 ```
 
+## Demo
+
+Painel que apresenta a comparação LangGraph x Claude Code. Lê só
+`eval_comparacao.json`: não chama API nem pede chave.
+
+```bash
+pip install -r demo/requirements.txt
+streamlit run demo/app_comparacao.py
+```
+
 ## Arquitetura
 
 ```
